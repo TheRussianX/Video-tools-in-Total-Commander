@@ -3,23 +3,23 @@ import os
 import tempfile
 import subprocess
 
-# Verifică dacă aceasta este calea ta către Avidemux
+# Check if this is your path to Avidemux
 AVIDEMUX_PATH = r"d:\Portable x64\Avidemux\avidemux.exe"
 
-# Preluăm fișierele trimise de Total Commander și le sortăm alfabetic
+# Get the files sent by Total Commander and sort them alphabetically
 files = sorted(sys.argv[1:])
 
 if not files:
     sys.exit()
 
-# Funcție care verifică în Python dacă fișierul MP4 are sunet PCM (Big Endian 'twos' sau Little Endian 'sowt'/'lpcm')
+# Check if the MP4 file contains PCM audio track (Big Endian 'twos' or Little Endian 'sowt'/'lpcm')
 def has_pcm_audio(filepath):
     try:
         file_size = os.path.getsize(filepath)
         with open(filepath, "rb") as f:
-            # Citim primii 256 KB (suficient dacă atomul 'moov' este la început)
+            # Reading first 256 KB (enough if 'moov' atom is at beginning)
             head_data = f.read(262144)
-            # Citim și ultimii 256 KB (camerele Sony pun adesea atomul 'moov' la sfârșitul fișierului MP4)
+            # Reading also the last 256 KB (Sony camcorders usually put 'moov' atom at the end of MP4)
             tail_data = b""
             if file_size > 262144:
                 f.seek(max(0, file_size - 262144))
